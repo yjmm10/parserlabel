@@ -1,0 +1,152 @@
+:root {
+  /* ---- 颜色：表面/文字/边框 ---- */
+  --pl-bg: #f0f2f5;
+  --pl-surface: #ffffff;
+  --pl-surface-2: #f5f7fa;
+  --pl-surface-3: #fafafa;
+  --pl-canvas-bg: #e8eaed;
+  --pl-border: #e4e7ed;
+  --pl-border-light: #ebeef5;
+  --pl-text-1: #303133;
+  --pl-text-2: #606266;
+  --pl-text-3: #909399;
+  --pl-text-4: #c0c4cc;
+
+  /* ---- 主题色 ---- */
+  --pl-accent: #409eff;
+  --pl-accent-soft: rgba(64, 158, 255, 0.12);
+  --pl-accent-hover: #66b1ff;
+  --pl-success: #67c23a;
+  --pl-warning: #e6a23c;
+  --pl-danger: #f56c6c;
+  --pl-info: #909399;
+
+  /* ---- 深色顶栏 ---- */
+  --pl-header: #1f2329;
+  --pl-header-fg: #c9cdd4;
+  --pl-header-fg-strong: #ffffff;
+
+  /* ---- 间距（4 的倍数） ---- */
+  --pl-space-1: 4px;
+  --pl-space-2: 8px;
+  --pl-space-3: 12px;
+  --pl-space-4: 16px;
+  --pl-space-5: 20px;
+  --pl-space-6: 24px;
+
+  /* ---- 圆角 ---- */
+  --pl-radius-sm: 4px;
+  --pl-radius-md: 6px;
+  --pl-radius-lg: 10px;
+
+  /* ---- 阴影 ---- */
+  --pl-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --pl-shadow-md: 0 2px 12px rgba(0, 0, 0, 0.1);
+  --pl-shadow-lg: 0 6px 24px rgba(0, 0, 0, 0.14);
+
+  /* ---- 字号 ---- */
+  --pl-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+    'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --pl-text-xs: 11px;
+  --pl-text-sm: 12px;
+  --pl-text-base: 13px;
+  --pl-text-md: 14px;
+  --pl-text-lg: 16px;
+  --pl-text-xl: 20px;
+
+  /* ---- 过渡 ---- */
+  --pl-transition: 0.2s ease;
+  --pl-header-h: 48px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  overflow: hidden; /* 防止页面级别滚动条 */
+}
+
+body {
+  font-family: var(--pl-font-family);
+  font-size: var(--pl-text-md);
+  background: var(--pl-bg);
+  color: var(--pl-text-1);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--pl-accent);
+  text-decoration: none;
+}
+
+/* ---- 应用骨架：顶部栏 + 主内容 ---- */
+.pl-app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+.pl-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pl-page {
+  padding: var(--pl-space-5) var(--pl-space-6);
+}
+.pl-page h1 {
+  font-size: var(--pl-text-xl);
+  margin: 0 0 var(--pl-space-4);
+  font-weight: 600;
+}
+
+/* ---- 滚动条统一 ---- */
+.pl-scroll,
+.thumbs,
+.prop-panel,
+.viz-canvas {
+  scrollbar-width: thin;
+  scrollbar-color: var(--pl-text-4) transparent;
+}
+.pl-scroll::-webkit-scrollbar,
+.thumbs::-webkit-scrollbar,
+.prop-panel::-webkit-scrollbar,
+.viz-canvas::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.pl-scroll::-webkit-scrollbar-thumb,
+.thumbs::-webkit-scrollbar-thumb,
+.prop-panel::-webkit-scrollbar-thumb,
+.viz-canvas::-webkit-scrollbar-thumb {
+  background: var(--pl-text-4);
+  border-radius: var(--pl-radius-sm);
+}
+.pl-scroll::-webkit-scrollbar-thumb:hover,
+.thumbs::-webkit-scrollbar-thumb:hover,
+.prop-panel::-webkit-scrollbar-thumb:hover {
+  background: var(--pl-text-3);
+}
+
+.konva-container {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ---- 路由切换过渡 ---- */
+.route-fade-enter-active,
+.route-fade-leave-active {
+  transition: opacity var(--pl-transition);
+}
+.route-fade-enter-from,
+.route-fade-leave-to {
+  opacity: 0;
+}
